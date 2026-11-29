@@ -1,0 +1,847 @@
+{
+  "info": {
+    "_postman_id": "acd3bc37-b4da-44a1-bc80-9b0d05d0b441",
+    "name": "Trello APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52314600",
+    "_collection_link": "https://go.postman.co/collection/52314600-acd3bc37-b4da-44a1-bc80-9b0d05d0b441?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jasonData = pm.response.json();\r",
+              "pm.environment.set(\"boaredID\", jasonData.id);\r",
+              "pm.test(\"check if name exists\", function () {\r",
+              "pm.expect(jasonData.name).to.exist;\r",
+              "});\r",
+              "pm.test(\"check if ID exists\", function () {\r",
+              "pm.expect(jasonData.id).to.exist;\r",
+              "});\r",
+              "pm.test(\"check if URL exists\", function () {\r",
+              "pm.expect(jasonData.url).to.exist;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomNumber = Math.floor(Math.random() * 100000);\r",
+              "pm.environment.set(\"randomboardnum\", randomNumber);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/1/boards/?name={{randomboardnum}}&key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            ""
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "{{randomboardnum}}"
+            },
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request POST \\\r\n  --url 'https://api.trello.com/1/boards/?name={name}&key=APIKey&token=APIToken'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get created board",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomNumber = Math.floor(Math.random() * 100000);\r",
+              "let uniqueValue = 'mylist{randomNumber}';\r",
+              "pm.environment.set(\"my list name\", uniqueValue);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/boards/{{boaredID}}?Key={{Key}}&Token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boaredID}}"
+          ],
+          "query": [
+            {
+              "key": "Key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "Token",
+              "value": "{{Token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create list",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomNumber = Math.floor(Math.random() * 100000);\r",
+              "pm.environment.set(\"randomlistnum\", randomNumber);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jasonData = pm.response.json();\r",
+              "pm.environment.set(\"listID\", jasonData.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/1/lists?name={{randomlistnum}}&idBoard={{boaredID}}&key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "lists"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "{{randomlistnum}}"
+            },
+            {
+              "key": "idBoard",
+              "value": "{{boaredID}}"
+            },
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request POST \\\r\n  --url 'https://api.trello.com/1/lists?name={name}&idBoard=5abbe4b7ddc1b351ef961414&key=APIKey&token=APIToken'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get created list",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/1/lists/{{listID}}?key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n  --url 'https://api.trello.com/1/lists/{id}?key=APIKey&token=APIToken'"
+      },
+      "response": []
+    },
+    {
+      "name": "Create a card",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomNumber = Math.floor(Math.random() * 100000);\r",
+              "pm.environment.set(\"randomcardnum\", randomNumber);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jasonData = pm.response.json();\r",
+              "pm.environment.set(\"CardID\", jasonData.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/cards?idList={{listID}}&key={{Key}}&token={{Token}}&name={{randomcardnum}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "cards"
+          ],
+          "query": [
+            {
+              "key": "idList",
+              "value": "{{listID}}"
+            },
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            },
+            {
+              "key": "name",
+              "value": "{{randomcardnum}}",
+              "type": "text"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request POST \\\r\n  --url 'https://api.trello.com/1/cards?idList=5abbe4b7ddc1b351ef961414&key=APIKey&token=APIToken' \\\r\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get created card",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/cards/{{CardID}}?key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{CardID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n  --url 'https://api.trello.com/1/cards/{id}?key=APIKey&token=APIToken' \\\r\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Update board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let jasonData = pm.response.json();\r",
+              "pm.test(\"board name should be updated\", function () {\r",
+              "    pm.expect(jasonData.name).to.eql('updated board name');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/1/boards/{{boaredID}}?key={{Key}}&token={{Token}}&name=updated board",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boaredID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            },
+            {
+              "key": "name",
+              "value": "updated board"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\r\n  --url 'https://api.trello.com/1/boards/{id}?key=APIKey&token=APIToken'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get updated board",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomNumber = Math.floor(Math.random() * 100000);\r",
+              "let uniqueValue = 'mylist{randomNumber}';\r",
+              "pm.environment.set(\"my list name\", uniqueValue);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/boards/{{boaredID}}?Key={{Key}}&Token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boaredID}}"
+          ],
+          "query": [
+            {
+              "key": "Key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "Token",
+              "value": "{{Token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update list",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/1/lists/{{listID}}?key={{Key}}&token={{Token}}&name=Ahmed",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            },
+            {
+              "key": "name",
+              "value": "Ahmed",
+              "type": "text"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\r\n  --url 'https://api.trello.com/1/lists/{id}?key=APIKey&token=APIToken'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get updated list",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomNumber = Math.floor(Math.random() * 100000);\r",
+              "let uniqueValue = 'mylist{randomNumber}';\r",
+              "pm.environment.set(\"my list name\", uniqueValue);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/lists/{{listID}}?Key={{Key}}&Token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listID}}"
+          ],
+          "query": [
+            {
+              "key": "Key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "Token",
+              "value": "{{Token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update card",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/cards/{{CardID}}?key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{CardID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\r\n  --url 'https://api.trello.com/1/cards/{id}?key=APIKey&token=APIToken' \\\r\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get updated card",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomNumber = Math.floor(Math.random() * 100000);\r",
+              "let uniqueValue = 'mylist{randomNumber}';\r",
+              "pm.environment.set(\"my list name\", uniqueValue);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/cards/{{CardID}}?Key={{Key}}&Token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{CardID}}"
+          ],
+          "query": [
+            {
+              "key": "Key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "Token",
+              "value": "{{Token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete card",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/1/cards/{{CardID}}?key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{CardID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request DELETE \\\r\n  --url 'https://api.trello.com/1/cards/{id}?key=APIKey&token=APIToken'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get deleted card",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/cards/{{CardID}}?key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "cards",
+            "{{CardID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n  --url 'https://api.trello.com/1/cards/{id}?key=APIKey&token=APIToken' \\\r\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Archive list",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/1/lists/{{listID}}/closed?key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listID}}",
+            "closed"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request PUT \\\r\n  --url 'https://api.trello.com/1/lists/{id}/closed?key=APIKey&token=APIToken'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get archived list",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/lists/{{listID}}?key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "lists",
+            "{{listID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request GET \\\r\n  --url 'https://api.trello.com/1/cards/{id}?key=APIKey&token=APIToken' \\\r\n  --header 'Accept: application/json'"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete board",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "let jsonData = pm.response.json();\r",
+              "pm.test(\"Value is null\", function () {\r",
+              "    pm.expect(jsonData._value).to.eql(null);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{Base_URL}}/1/boards/{{boaredID}}?key={{Key}}&token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boaredID}}"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "token",
+              "value": "{{Token}}"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --request DELETE \\\r\n  --url 'https://api.trello.com/1/boards/{id}?key=APIKey&token=APIToken'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get deleted board",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/1/boards/{{boaredID}}?Key={{Key}}&Token={{Token}}",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "1",
+            "boards",
+            "{{boaredID}}"
+          ],
+          "query": [
+            {
+              "key": "Key",
+              "value": "{{Key}}"
+            },
+            {
+              "key": "Token",
+              "value": "{{Token}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.test(\"Response time is less than 1s\", function () {\r",
+          "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+          "});"
+        ]
+      }
+    }
+  ]
+}
